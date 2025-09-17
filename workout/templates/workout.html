@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block page_title %}{% if workout %}{{ workout.name }}{% else %}Invalid Workout{% endif %}{% endblock %}
+
+{% block header_actions %}
+<a href="/workouts/" class="btn btn-secondary px-4 py-2 rounded text-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+    </svg>
+    Back to Workouts
+</a>
+{% endblock %}
+
+{% block content %}
+{% if workout %}
+<div class="content-card p-8">
+    <div class="flex items-start space-x-6">
+        <!-- Workout Icon -->
+        <div class="flex-shrink-0">
+            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Workout Details -->
+        <div class="flex-1">
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ workout.name }}</h1>
+            
+            <div class="space-y-4">
+                <!-- Category -->
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-500">Category:</span>
+                    <span class="inline-flex px-3 py-1 text-sm font-medium rounded-full bg-blue-100 text-blue-800">
+                        {{ workout.category }}
+                    </span>
+                </div>
+                
+                <!-- Link -->
+                {% if workout.link %}
+                <div class="flex items-start space-x-3">
+                    <span class="text-sm font-medium text-gray-500 mt-1">Reference:</span>
+                    <div class="flex items-center space-x-2">
+                        <a href="{{ workout.link }}" target="_blank" 
+                           class="text-blue-600 hover:text-blue-800 hover:underline flex items-center space-x-1 break-all">
+                            <span>{{ workout.link }}</span>
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<!-- Invalid Workout State -->
+<div class="content-card p-8 text-center">
+    <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.314 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+    </svg>
+    <h3 class="text-lg font-medium text-gray-900 mb-2">Invalid workout</h3>
+    <p class="text-gray-600 mb-6">
+        The workout you're looking for doesn't exist or has been removed.
+    </p>
+    <a href="/workouts/" class="btn btn-primary px-6 py-3 rounded">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Back to Workouts
+    </a>
+</div>
+{% endif %}
+{% endblock %}

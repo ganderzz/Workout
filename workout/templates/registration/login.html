@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block hide_sidebar %}{% endblock %}
+{% block hide_header %}{% endblock %}
+
+
+{% block content %}
+<div class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        <!-- Login Header -->
+        <div class="text-center">
+            <div class="mx-auto w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center mb-6">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900">Sign in to your account</h2>
+            <p class="mt-2 text-sm text-gray-600">
+                Welcome back! Please enter your credentials to continue.
+            </p>
+        </div>
+
+        <!-- Error Messages -->
+        {% if form.errors %}
+        <div class="p-4 rounded-lg border-l-4 bg-red-50 border-red-500 text-red-700">
+            <div class="flex items-center">
+                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                </svg>
+                <p>Your username and password didn't match. Please try again.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if next %}
+            {% if user.is_authenticated %}
+            <div class="p-4 rounded-lg border-l-4 bg-yellow-50 border-yellow-500 text-yellow-700">
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                    </svg>
+                    <p>Your account doesn't have access to this page. To proceed, please login with an account that has access.</p>
+                </div>
+            </div>
+            {% endif %}
+        {% endif %}
+
+        <!-- Login Form -->
+        <div class="content-card p-8">
+            <form method="post" action="{% url 'login' %}" class="space-y-6">
+                {% csrf_token %}
+                
+                <!-- Username Field -->
+                <div class="form-group">
+                    {{ form.username.label_tag }}
+                    <div class="mt-2">
+                        {{ form.username }}
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <div class="flex items-center justify-between">
+                        {{ form.password.label_tag }}
+                        <div class="text-sm">
+                            <a href="{% url 'password_reset' %}" class="text-blue-600 hover:text-blue-800 hover:underline">
+                                Lost password?
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        {{ form.password }}
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="flex justify-end pt-4">
+                    <button type="submit" value="login" class="btn btn-primary px-8 py-3 rounded-lg w-full">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 0a4 4 0 01-4 4H8a4 4 0 01-4-4V7a4 4 0 014-4h4a4 4 0 014 4v1"></path>
+                        </svg>
+                        Log in
+                    </button>
+                    <input type="hidden" name="next" value="{{ next }}" />
+                </div>
+            </form>
+        </div>
+
+        <!-- Additional Links -->
+        <div class="text-center">
+            <p class="text-sm text-gray-600">
+                Don't have an account? 
+                <a href="/register/" class="text-blue-600 hover:text-blue-800 hover:underline font-medium">
+                    Sign up here
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Custom form styling for login page */
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="password"]:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    outline: none;
+}
+</style>
+{% endblock %}

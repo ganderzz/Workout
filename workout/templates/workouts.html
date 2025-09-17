@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load utils %}
+
+{% block page_title %}My Workouts{% endblock %}
+
+{% block header_actions %}
+<a href="/workouts/create/" class="btn btn-primary px-4 py-2 rounded text-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+    </svg>
+    Add Workout
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="content-card overflow-hidden">
+    {% if workouts %}
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-gray-50 border-b border-gray-200">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Name
+                    </th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Category
+                    </th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" colspan="2">
+                        Link
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200" 
+                   hx-confirm="Are you sure?" 
+                   hx-target="closest tr" 
+                   hx-swap="outerHTML swap:0.2s">
+                {% for item in workouts %}
+                    {% with "/workouts/"|concat_str:item.id|concat_str:"/" as workout_link %}
+                        <tr class="hover:bg-gray-50 transition-colors duration-150 group">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">
+                                    <a href="{{ workout_link }}">{{ item.name }}</a>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">{{ item.category }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">{{ item.link }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-red-600 hover:text-red-800 p-2 rounded hover:bg-red-50 transition-colors btn btn-secondary"
+                                        hx-delete="{{ workout_link }}">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    {% endwith %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-16">
+        <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+        <h3 class="text-lg font-medium text-gray-900 mb-2">No workouts found</h3>
+        <p class="text-gray-600 mb-6">
+            Get started by creating your first workout routine.
+        </p>
+        <a href="/workouts/create/" class="btn btn-primary px-6 py-3 rounded">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Add Workout
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
