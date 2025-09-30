@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load utils %}
+
+{% block page_title %}{{ routine.name }}{% endblock %}
+
+{% block header_actions %}
+<a href="/routines/" class="btn btn-secondary px-4 py-2 rounded text-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+    </svg>
+    Back to Routines
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="content-card p-4">
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900 mb-2">{{ routine.name }}</h1>
+        <div class="flex flex-wrap gap-4 text-sm text-gray-600">
+            <div class="flex items-center">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                Start Date: {{ routine.start_date|date:"M d, Y" }}
+            </div>
+            <div class="flex items-center">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                Repeats every {{ routine.repeat_every }} day{{ routine.repeat_every|pluralize }}
+            </div>
+        </div>
+    </div>
+
+    {% if routine.workouts.all %}
+    <div>
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Workouts in this routine</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {% for workout in routine.workouts.all %}
+            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="font-medium text-gray-900">{{ workout.name }}</h3>
+                        <p class="text-sm text-gray-600 mt-1">{{ workout.category }}</p>
+                        {% if workout.link %}
+                        <a href="{% url "workout" workout.id %}"  class="text-blue-600 hover:text-blue-800 text-sm mt-2 inline-block">
+                            View Workout →
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% if workout.image %}
+                    <div class="ml-4">
+                        <img src="{{ workout.image.url }}" alt="{{ workout.name }}" class="w-16 h-16 object-cover rounded">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-8">
+        <svg class="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+        </svg>
+        <h3 class="text-lg font-medium text-gray-900 mb-2">No workouts in this routine</h3>
+        <p class="text-gray-600 mb-4">
+            This routine doesn't have any workouts assigned yet.
+        </p>
+        <a href="/workouts/create/" class="btn btn-primary px-4 py-2 rounded">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Add Workout
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

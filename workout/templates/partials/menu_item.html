@@ -1,9 +1,8 @@
 {% load utils %}
 <li>
     <a href="{{ href }}" 
-       class="menu-item flex items-center px-3 py-2.5 rounded text-sm font-medium transition-all duration-200 text-gray-300 hover:bg-gray-700/50 hover:text-white">
-        
-        <!-- Icon based on the icon parameter -->
+       class="{% if request.resolver_match.url_name in active|split:',' %}bg-gray-700/50{% endif %} menu-item flex items-center px-3 py-2.5 rounded text-sm font-medium transition-all duration-200 text-gray-300 hover:bg-gray-700/50 hover:text-white">
+       
         <span class="mr-3 flex-shrink-0">
             {% if icon == "home" %}
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

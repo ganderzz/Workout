@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block page_title %}Create Routine{% endblock %}
+
+{% block header_actions %}
+<a href="/routines/" class="btn btn-secondary px-4 py-2 rounded text-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+    </svg>
+    Back to Routines
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <form method="post" enctype="multipart/form-data" class="space-y-6 p-4">
+        {% csrf_token %}
+        
+        <div class="grid gap-6 md:grid-cols-2">
+            <div>
+                <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    {{ form.name.label }}
+                </label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {% for error in form.name.errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div>
+                <label for="{{ form.start_date.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    {{ form.start_date.label }}
+                </label>
+                {{ form.start_date }}
+                {% if form.start_date.errors %}
+                    <div class="mt-1 text-sm text-red-600">
+                        {% for error in form.start_date.errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div>
+            <label for="{{ form.repeat_every.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                {{ form.repeat_every.label }}
+            </label>
+            {{ form.repeat_every }}
+            {% if form.repeat_every.help_text %}
+                <p class="mt-1 text-sm text-gray-500">{{ form.repeat_every.help_text }}</p>
+            {% endif %}
+            {% if form.repeat_every.errors %}
+                <div class="mt-1 text-sm text-red-600">
+                    {% for error in form.repeat_every.errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-3">
+                {{ form.workouts.label }}
+            </label>
+            <div class="space-y-3 max-h-64 overflow-y-auto border border-gray-200 rounded-lg p-4">
+                {% for choice in form.workouts %}
+                    <div class="flex items-center">
+                        {{ choice.tag }}
+                        <label for="{{ choice.id_for_label }}" class="ml-2 text-sm text-gray-700">
+                            {{ choice.choice_label }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+            {% if form.workouts.errors %}
+                <div class="mt-1 text-sm text-red-600">
+                    {% for error in form.workouts.errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="flex justify-end space-x-4">
+            <a href="/routines/" class="btn btn-secondary px-6 py-2 rounded">
+                Cancel
+            </a>
+            <button type="submit" class="btn btn-primary px-6 py-2 rounded">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Create Routine
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

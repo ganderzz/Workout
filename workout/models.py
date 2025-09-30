@@ -7,6 +7,9 @@ from workout.services import WorkoutManager
 class BaseModel(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, editable=False)
     updated_at = models.DateTimeField(auto_now=True)
+    is_archived = models.BooleanField(
+        default=False, help_text="Disables the model", db_index=True
+    )
 
     class Meta:
         abstract = True
@@ -25,13 +28,13 @@ class Workout(BaseModel):
     objects = WorkoutManager()
 
     name = models.CharField(max_length=50)
-    category = models.CharField(choices=WorkoutCategories.choices)
+    category = models.CharField(choices=WorkoutCategories.choices, db_index=True)
     link = models.CharField(blank=True)
+    image = models.ImageField(blank=True, upload_to="workout_images/")
     user = models.ForeignKey(
         to=get_user_model(),
         on_delete=models.CASCADE,
     )
-    is_archived = models.BooleanField(default=False, help_text="Disables the workout")
 
     def __str__(self):
         return f"{self.name} ({self.category})"
@@ -41,3 +44,17 @@ class Workout(BaseModel):
             "name",
             "category",
         )
+
+
+class Routine(BaseModel):
+    name = models.CharField(max_length=50)
+    workouts = models.ManyToManyField(to=Workout)
+    user = models.ForeignKey(to=get_user_model(), on_delete=models.CASCADE)
+    start_date = models.DateField()
+    repeat_every = models.IntegerField(
+        default=7,
+        help_text="Sets how many days from the start date the routine will repeat.",
+    )
+
+    def __str__(self):
+        return f"{self.name}"
